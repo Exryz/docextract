@@ -145,7 +145,7 @@ def check_tax_breakdown(doc: ExtractedDocument, settings: Settings) -> list[Rule
     tol = settings.rounding_tolerance
     results: list[RuleResult] = []
 
-    # 1. Each explicit TaxLine rate * base check + plausibility (<= 35%)
+    # Validate each TaxLine (rate * base) and check plausibility threshold (<= 35%)
     for idx, tax in enumerate(doc.taxes):
         if tax.rate is not None and tax.rate > Decimal("0.35"):
             results.append(
@@ -182,7 +182,7 @@ def check_tax_breakdown(doc: ExtractedDocument, settings: Settings) -> list[Rule
                 )
             )
 
-    # 2. If tax lines exist, their sum must equal `tax_total`
+    # If tax lines exist, their sum must equal `tax_total`
     if doc.taxes:
         sum_taxes = sum((t.amount for t in doc.taxes), Decimal("0.00"))
         diff_total = abs(doc.tax_total - sum_taxes)

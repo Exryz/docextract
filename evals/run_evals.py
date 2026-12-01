@@ -124,6 +124,7 @@ def format_markdown_report(
     scores: Sequence[FieldScore],
     *,
     mode_label: str = "Offline Deterministic Benchmark",
+    offline: bool = False,
 ) -> str:
     """Format dataset-wide and per-layout evaluation metrics as a Markdown report."""
     by_layout: dict[str, list[FieldScore]] = {}
@@ -135,27 +136,74 @@ def format_markdown_report(
         "",
         f"**Mode:** {mode_label}  ",
         f"**Total Samples Evaluated:** {summary.sample_count} "
-        f"({summary.clean_sample_count} clean/scan, {summary.fault_sample_count} fault-injected)",
-        "",
-        "## Overall Pipeline Metrics",
-        "",
-        "| Metric | Score |",
-        "|---|---|",
-        f"| Field Micro Precision | {summary.micro_precision * 100:.1f}% |",
-        f"| Field Micro Recall | {summary.micro_recall * 100:.1f}% |",
-        f"| Field Micro F1 | {summary.micro_f1 * 100:.1f}% |",
-        f"| Field Macro F1 | {summary.macro_f1 * 100:.1f}% |",
-        f"| Grand Total Exact-Match | {summary.total_exact_match_rate * 100:.1f}% |",
-        f"| Bounding-Box Grounding Coverage | {summary.mean_grounding_coverage * 100:.1f}% |",
-        f"| Fault-Injection Catch Rate | {summary.fault_catch_rate * 100:.1f}% |",
-        f"| Clean Auto-Approval Rate | {summary.clean_auto_approve_rate * 100:.1f}% |",
-        f"| Mean Pipeline Latency | {summary.mean_latency_ms:.1f} ms |",
-        "",
-        "## Breakdown by Document Layout",
-        "",
-        "| Layout | Samples | Micro F1 | Total Exact-Match | Bbox Grounding | Fault Catch Rate |",
-        "|---|---|---|---|---|---|",
+        f"({summary.clean_sample_count} clean/scan, "
+        f"{summary.fault_sample_count} fault-injected)",
     ]
+
+    if offline:
+        lines.extend(
+            [
+                "",
+                "> Note: Offline mode runs `ScriptedLLM` (echoing synthetic ground-truth JSON) "
+                "to deterministically verify PDF layout extraction, normalized bbox grounding, "
+                "and financial/IBAN validation rules. Extraction F1 reflects schema roundtrip "
+                "invariants rather than live LLM accuracy.",
+            ]
+        )
+
+    lines.extend(
+        [
+            "",
+            "## Overall Pipeline Metrics",
+            "",
+            "| Metric | Score |",
+            "|---|---|",
+        ]
+    )
+
+    grounding_pct = f"{summary.mean_grounding_coverage * 100:.1f}%"
+    fault_pct = f"{summary.fault_catch_rate * 100:.1f}%"
+    clean_pct = f"{summary.clean_auto_approve_rate * 100:.1f}%"
+
+    if offline:
+        lines.extend(
+            [
+                f"| Bounding-Box Grounding Coverage | {grounding_pct} |",
+                f"| Fault-Injection Catch Rate | {fault_pct} |",
+                f"| Clean Auto-Approval Rate | {clean_pct} |",
+                f"| Mean Pipeline Latency | {summary.mean_latency_ms:.1f} ms |",
+                "| Schema Roundtrip Micro F1 (ScriptedLLM) | "
+                f"{summary.micro_f1 * 100:.1f}% |",
+                "| Total Exact-Match (ScriptedLLM) | "
+                f"{summary.total_exact_match_rate * 100:.1f}% |",
+                "",
+                "## Breakdown by Document Layout",
+                "",
+                "| Layout | Samples | Clean Auto-Approve | "
+                "Bbox Grounding | Fault Catch Rate |",
+                "|---|---|---|---|---|",
+            ]
+        )
+    else:
+        lines.extend(
+            [
+                f"| Field Micro Precision | {summary.micro_precision * 100:.1f}% |",
+                f"| Field Micro Recall | {summary.micro_recall * 100:.1f}% |",
+                f"| Field Micro F1 | {summary.micro_f1 * 100:.1f}% |",
+                f"| Field Macro F1 | {summary.macro_f1 * 100:.1f}% |",
+                f"| Grand Total Exact-Match | {summary.total_exact_match_rate * 100:.1f}% |",
+                f"| Bounding-Box Grounding Coverage | {grounding_pct} |",
+                f"| Fault-Injection Catch Rate | {fault_pct} |",
+                f"| Clean Auto-Approval Rate | {clean_pct} |",
+                f"| Mean Pipeline Latency | {summary.mean_latency_ms:.1f} ms |",
+                "",
+                "## Breakdown by Document Layout",
+                "",
+                "| Layout | Samples | Micro F1 | Total Exact-Match | "
+                "Bbox Grounding | Fault Catch Rate |",
+                "|---|---|---|---|---|---|",
+            ]
+        )
 
     for layout in (
         LayoutStyle.CORPORATE_TABLE.value,
@@ -166,12 +214,20 @@ def format_markdown_report(
         if not group:
             continue
         agg = aggregate_scores(group)
-        lines.append(
-            f"| `{layout}` | {agg.sample_count} | {agg.micro_f1 * 100:.1f}% | "
-            f"{agg.total_exact_match_rate * 100:.1f}% | "
-            f"{agg.mean_grounding_coverage * 100:.1f}% | "
-            f"{agg.fault_catch_rate * 100:.1f}% |"
-        )
+        if offline:
+            lines.append(
+                f"| `{layout}` | {agg.sample_count} | "
+                f"{agg.clean_auto_approve_rate * 100:.1f}% | "
+                f"{agg.mean_grounding_coverage * 100:.1f}% | "
+                f"{agg.fault_catch_rate * 100:.1f}% |"
+            )
+        else:
+            lines.append(
+                f"| `{layout}` | {agg.sample_count} | {agg.micro_f1 * 100:.1f}% | "
+                f"{agg.total_exact_match_rate * 100:.1f}% | "
+                f"{agg.mean_grounding_coverage * 100:.1f}% | "
+                f"{agg.fault_catch_rate * 100:.1f}% |"
+            )
 
     lines.append("")
     return "\n".join(lines)
@@ -227,7 +283,12 @@ def main(argv: list[str] | None = None) -> int:
         if args.offline
         else f"Live LLM Evaluation ({get_settings().llm_model})"
     )
-    md_report = format_markdown_report(summary, scores, mode_label=mode_label)
+    md_report = format_markdown_report(
+        summary,
+        scores,
+        mode_label=mode_label,
+        offline=args.offline,
+    )
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
     md_path = args.out_dir / "latest.md"

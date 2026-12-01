@@ -19,7 +19,7 @@ class Settings(BaseSettings):
     )
 
     # --- LLM Extraction ---
-    llm_model: str = "gemini/gemini-3.5-flash"
+    llm_model: str = "gemini/gemini-2.5-flash"
     llm_temperature: float = 0.0
     llm_timeout_s: float = 60.0
     max_repair_attempts: int = 2

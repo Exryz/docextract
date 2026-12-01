@@ -129,13 +129,13 @@ def test_hybrid_layout_uses_ocr_fallback_for_scanned_pdfs_and_images() -> None:
     ]
     ocr_double = StaticOcrEngine({1: fake_tokens})
 
-    # 1. Digital PDF with native text does NOT call OCR
+    # Digital PDF with native text must bypass OCR completely
     digital_pdf = _make_invoice_pdf_bytes()
     digital_layouts = extract_document_layout(digital_pdf, ocr_engine=ocr_double)
     assert digital_layouts[0].source == "pdf_text"
     assert ocr_double.calls == []
 
-    # 2. Scanned/image-only PDF (0 native words) falls back to OCR automatically
+    # Scanned/image-only PDF (0 native words) falls back to OCR
     scanned_pdf = _make_blank_scanned_pdf_bytes()
     scanned_layouts = extract_document_layout(
         scanned_pdf, ocr_engine=ocr_double, target_dpi=100, deskew_scans=False
@@ -144,7 +144,7 @@ def test_hybrid_layout_uses_ocr_fallback_for_scanned_pdfs_and_images() -> None:
     assert ocr_double.calls == [1]
     assert "RCP-5501" in scanned_layouts[0].full_text
 
-    # 3. Direct PNG image upload runs preprocess + OCR
+    # Direct raster upload skips PDF rendering and runs preprocess + OCR
     img_buf = io.BytesIO()
     _make_skewed_text_image(skew_deg=0.0).save(img_buf, format="PNG")
     img_layouts = extract_document_layout(

@@ -37,20 +37,17 @@ def test_review_ui_queue_detail_svg_bboxes_and_form_submission(tmp_path: Path) -
     assert up_resp.status_code == 202
     doc_id = up_resp.json()["document_id"]
 
-    # 1. GET /review queue listing
     queue_html = client.get("/review?status=needs_review")
     assert queue_html.status_code == 200
     assert doc_id in queue_html.text
     assert "needs_review" in queue_html.text
 
-    # 2. GET /review/{doc_id} side-by-side detail page with SVG bounding boxes
     detail_html = client.get(f"/review/{doc_id}")
     assert detail_html.status_code == 200
     assert 'class="bbox-svg"' in detail_html.text
     assert 'data-field="total"' in detail_html.text
     assert 'data-rule-id="grand_total_math"' in detail_html.text
 
-    # 3. POST /review/{doc_id}/submit form with corrected `field__total`
     correct_total = str(sample.gold_document.total)
     submit_resp = client.post(
         f"/review/{doc_id}/submit",
@@ -67,5 +64,4 @@ def test_review_ui_queue_detail_svg_bboxes_and_form_submission(tmp_path: Path) -
     assert "paul.reviewer" in submit_resp.text
     assert correct_total in submit_resp.text
 
-    # 4. Missing document returns 404
     assert client.get("/review/nonexistent_doc").status_code == 404
