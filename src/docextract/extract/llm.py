@@ -46,7 +46,7 @@ class LiteLLMExtractorClient:
 
     def __init__(
         self,
-        model: str = "gemini/gemini-3.5-flash",
+        model: str = "gemini/gemini-2.5-flash",
         timeout_s: float = 60.0,
     ) -> None:
         self.model = model

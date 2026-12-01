@@ -11,7 +11,7 @@
     "mean_grounding_coverage": 0.9906,
     "fault_catch_rate": 1.0,
     "clean_auto_approve_rate": 1.0,
-    "mean_latency_ms": 14.89,
+    "mean_latency_ms": 14.85,
     "total_cost_usd": 0.0
   },
   "samples": [
@@ -29,7 +29,7 @@
       "grounding_coverage": 1.0,
       "expected_fault_caught": true,
       "validation_passed": true,
-      "latency_ms": 19.86,
+      "latency_ms": 17.96,
       "cost_usd": 0.0
     },
     {
@@ -46,7 +46,7 @@
       "grounding_coverage": 1.0,
       "expected_fault_caught": true,
       "validation_passed": true,
-      "latency_ms": 14.18,
+      "latency_ms": 15.21,
       "cost_usd": 0.0
     },
     {
@@ -63,7 +63,7 @@
       "grounding_coverage": 1.0,
       "expected_fault_caught": true,
       "validation_passed": false,
-      "latency_ms": 15.16,
+      "latency_ms": 14.0,
       "cost_usd": 0.0
     },
     {
@@ -80,7 +80,7 @@
       "grounding_coverage": 1.0,
       "expected_fault_caught": true,
       "validation_passed": false,
-      "latency_ms": 16.65,
+      "latency_ms": 16.9,
       "cost_usd": 0.0
     },
     {
@@ -97,7 +97,7 @@
       "grounding_coverage": 0.9375,
       "expected_fault_caught": true,
       "validation_passed": false,
-      "latency_ms": 17.12,
+      "latency_ms": 17.97,
       "cost_usd": 0.0
     },
     {
@@ -114,7 +114,7 @@
       "grounding_coverage": 1.0,
       "expected_fault_caught": true,
       "validation_passed": false,
-      "latency_ms": 13.41,
+      "latency_ms": 12.29,
       "cost_usd": 0.0
     },
     {
@@ -131,7 +131,7 @@
       "grounding_coverage": 1.0,
       "expected_fault_caught": true,
       "validation_passed": false,
-      "latency_ms": 16.81,
+      "latency_ms": 15.51,
       "cost_usd": 0.0
     },
     {
@@ -148,7 +148,7 @@
       "grounding_coverage": 1.0,
       "expected_fault_caught": true,
       "validation_passed": true,
-      "latency_ms": 13.75,
+      "latency_ms": 13.42,
       "cost_usd": 0.0
     },
     {
@@ -165,7 +165,7 @@
       "grounding_coverage": 1.0,
       "expected_fault_caught": true,
       "validation_passed": true,
-      "latency_ms": 12.93,
+      "latency_ms": 12.08,
       "cost_usd": 0.0
     },
     {
@@ -182,7 +182,7 @@
       "grounding_coverage": 1.0,
       "expected_fault_caught": true,
       "validation_passed": true,
-      "latency_ms": 15.76,
+      "latency_ms": 15.82,
       "cost_usd": 0.0
     },
     {
@@ -199,7 +199,7 @@
       "grounding_coverage": 1.0,
       "expected_fault_caught": true,
       "validation_passed": false,
-      "latency_ms": 17.86,
+      "latency_ms": 18.2,
       "cost_usd": 0.0
     },
     {
@@ -216,7 +216,7 @@
       "grounding_coverage": 1.0,
       "expected_fault_caught": true,
       "validation_passed": false,
-      "latency_ms": 11.84,
+      "latency_ms": 12.53,
       "cost_usd": 0.0
     },
     {
@@ -233,7 +233,7 @@
       "grounding_coverage": 0.9286,
       "expected_fault_caught": true,
       "validation_passed": false,
-      "latency_ms": 13.86,
+      "latency_ms": 13.96,
       "cost_usd": 0.0
     },
     {
@@ -250,7 +250,7 @@
       "grounding_coverage": 1.0,
       "expected_fault_caught": true,
       "validation_passed": false,
-      "latency_ms": 15.23,
+      "latency_ms": 15.27,
       "cost_usd": 0.0
     },
     {
@@ -267,7 +267,7 @@
       "grounding_coverage": 1.0,
       "expected_fault_caught": true,
       "validation_passed": false,
-      "latency_ms": 10.95,
+      "latency_ms": 11.59,
       "cost_usd": 0.0
     },
     {
@@ -284,7 +284,7 @@
       "grounding_coverage": 1.0,
       "expected_fault_caught": true,
       "validation_passed": true,
-      "latency_ms": 16.96,
+      "latency_ms": 16.6,
       "cost_usd": 0.0
     },
     {
@@ -301,7 +301,7 @@
       "grounding_coverage": 1.0,
       "expected_fault_caught": true,
       "validation_passed": true,
-      "latency_ms": 15.95,
+      "latency_ms": 15.14,
       "cost_usd": 0.0
     },
     {
@@ -318,7 +318,7 @@
       "grounding_coverage": 1.0,
       "expected_fault_caught": true,
       "validation_passed": true,
-      "latency_ms": 12.29,
+      "latency_ms": 12.5,
       "cost_usd": 0.0
     },
     {
@@ -335,7 +335,7 @@
       "grounding_coverage": 1.0,
       "expected_fault_caught": true,
       "validation_passed": false,
-      "latency_ms": 15.21,
+      "latency_ms": 15.86,
       "cost_usd": 0.0
     },
     {
@@ -352,7 +352,7 @@
       "grounding_coverage": 1.0,
       "expected_fault_caught": true,
       "validation_passed": false,
-      "latency_ms": 13.49,
+      "latency_ms": 14.49,
       "cost_usd": 0.0
     },
     {
@@ -369,7 +369,7 @@
       "grounding_coverage": 0.9091,
       "expected_fault_caught": true,
       "validation_passed": false,
-      "latency_ms": 12.86,
+      "latency_ms": 13.1,
       "cost_usd": 0.0
     },
     {
@@ -386,7 +386,7 @@
       "grounding_coverage": 1.0,
       "expected_fault_caught": true,
       "validation_passed": false,
-      "latency_ms": 14.35,
+      "latency_ms": 15.01,
       "cost_usd": 0.0
     },
     {
@@ -403,7 +403,7 @@
       "grounding_coverage": 1.0,
       "expected_fault_caught": true,
       "validation_passed": false,
-      "latency_ms": 18.03,
+      "latency_ms": 17.71,
       "cost_usd": 0.0
     },
     {
@@ -420,7 +420,7 @@
       "grounding_coverage": 1.0,
       "expected_fault_caught": true,
       "validation_passed": true,
-      "latency_ms": 12.92,
+      "latency_ms": 13.25,
       "cost_usd": 0.0
     }
   ]

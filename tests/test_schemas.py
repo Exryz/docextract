@@ -140,7 +140,7 @@ def test_invoice_and_receipt_computed_totals() -> None:
         due_date=date(2026, 12, 1),
         currency=Currency.USD,
         vendor=PartyInfo(name="Northwind Cloud Services Ltd.", tax_id="US-98-7654321"),
-        customer=PartyInfo(name="Acme Robotics Inc."),
+        customer=PartyInfo(name="Kestrel Industrial Supply GmbH"),
         line_items=items,
         taxes=[tax],
         subtotal=Decimal("600.00"),

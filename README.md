@@ -79,7 +79,7 @@ cp .env.example .env
 Set your LLM provider and key in `.env`:
 
 ```ini
-DOCEXTRACT_LLM_MODEL=gemini/gemini-3.5-flash
+DOCEXTRACT_LLM_MODEL=gemini/gemini-2.5-flash
 GEMINI_API_KEY=your_api_key_here
 ```
 
@@ -145,24 +145,24 @@ curl "http://localhost:8000/export.csv?status=approved" -o verified_invoices.csv
 
 ---
 
-## Evaluation Benchmark (`evals/run_evals.py`)
+## Offline Deterministic Pipeline Verification (`evals/run_evals.py`)
 
-Evaluated across 24 synthetic documents spanning all 3 layout templates (`corporate_table`, `modern_sidebar`, `thermal_receipt`) and 6 fault categories (`wrong_line_amount`, `wrong_subtotal`, `wrong_tax`, `wrong_total`, `inverted_dates`, `rotated_scan`):
+Verified across 24 synthetic documents spanning all 3 layout templates (`corporate_table`, `modern_sidebar`, `thermal_receipt`) and 6 fault categories (`wrong_line_amount`, `wrong_subtotal`, `wrong_tax`, `wrong_total`, `inverted_dates`, `rotated_scan`). Offline CI runs use `ScriptedLLM` to isolate layout parsing, `[0, 1]` bbox grounding, and financial/IBAN fault detection; real LLM extraction F1 requires running with `--resume` against a live LiteLLM provider:
 
-| Layout Template | Samples | Field Micro F1 | Grand Total Exact-Match | Bbox Grounding Coverage | Fault-Injection Catch Rate |
-|---|---|---|---|---|---|
-| `corporate_table` | 8 | 100.0% | 100.0% | 99.1% | 100.0% |
-| `modern_sidebar` | 8 | 100.0% | 100.0% | 99.2% | 100.0% |
-| `thermal_receipt` | 8 | 100.0% | 100.0% | 98.9% | 100.0% |
-| **Overall (24 docs)** | **24** | **100.0%** | **100.0%** | **99.1%** | **100.0%** |
+| Layout Template | Samples | Clean Auto-Approve | Bbox Grounding Coverage | Fault-Injection Catch Rate |
+|---|---|---|---|---|
+| `corporate_table` | 8 | 100.0% | 99.1% | 100.0% |
+| `modern_sidebar` | 8 | 100.0% | 99.2% | 100.0% |
+| `thermal_receipt` | 8 | 100.0% | 98.9% | 100.0% |
+| **Overall (24 docs)** | **24** | **100.0%** | **99.1%** | **100.0%** |
 
 Re-run the evaluation suite locally:
 
 ```bash
-# Fast offline deterministic benchmark (used in CI)
+# Fast offline deterministic pipeline verification (used in CI with ScriptedLLM)
 python -m evals.run_evals --count 24 --seed 1000 --offline
 
-# Live LLM benchmark with resumable JSONL cache across rate-limit windows
+# Live LLM extraction benchmark with resumable JSONL cache across rate-limit windows
 python -m evals.run_evals --count 24 --seed 1000 --resume evals/results/live_cache.jsonl
 ```
 

@@ -27,7 +27,7 @@ def test_score_extracted_fields_exact_and_partial_match() -> None:
     layouts = extract_pdf_text_layer(sample.pdf_bytes)
     grounded = ground_extracted_document(sample.gold_document, layouts)
 
-    # 1. Exact match achieves F1 = 1.0 and total_exact_match = True
+    # Exact match achieves F1 = 1.0 and total_exact_match = True
     matched, n_pred, n_ref, prec, rec, f1, total_em, ground_cov = score_extracted_fields(
         grounded, sample.gold_document
     )
@@ -38,7 +38,7 @@ def test_score_extracted_fields_exact_and_partial_match() -> None:
     assert total_em is True
     assert ground_cov >= 0.85
 
-    # 2. Mutating `total` drops F1 below 1.0 and sets total_exact_match = False
+    # Mutating `total` drops F1 below 1.0 and sets total_exact_match = False
     wrong_total_doc = grounded.model_copy(
         update={"total": grounded.total + Decimal("99.00")}
     )
@@ -94,5 +94,7 @@ def test_evals_cli_writes_markdown_and_json_artifacts(tmp_path: Path) -> None:
     assert (tmp_path / "latest.md").exists()
     assert (tmp_path / "latest.json").exists()
     md_text = (tmp_path / "latest.md").read_text(encoding="utf-8")
-    assert "Field Micro F1 | 100.0%" in md_text
+    assert "ScriptedLLM" in md_text
+    assert "Schema Roundtrip Micro F1 (ScriptedLLM) | 100.0%" in md_text
+    assert "Bounding-Box Grounding Coverage |" in md_text
     assert "Fault-Injection Catch Rate | 100.0%" in md_text
